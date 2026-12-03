@@ -67,6 +67,11 @@ public abstract class BaseJdbcChannelProviderTest {
         String derbyLogFilePath = derbyLogFile.getCanonicalPath();
 
         derbyCtx.put(ConfigurationConstants.CONFIG_JDBC_SYSPROP_PREFIX + "derby.stream.error.file", derbyLogFilePath);
+        // Identity columns are backed by sequence generators, which reserve new values in a nested transaction.
+        // Under concurrent inserts, the nested transaction can fail to obtain its lock (ERROR 40XL1).
+        // Preallocating enough values for a whole test makes these reservations rare.
+        derbyCtx.put(
+                ConfigurationConstants.CONFIG_JDBC_SYSPROP_PREFIX + "derby.language.sequence.preallocator", "10000");
 
         // Use a temp file to create a temporary directory
         File tempFile = File.createTempFile("temp", "_db", tmpDir);
