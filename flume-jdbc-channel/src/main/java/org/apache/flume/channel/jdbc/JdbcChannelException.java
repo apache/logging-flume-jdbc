@@ -1,13 +1,12 @@
-/**
- * Licensed to the Apache Software Foundation (ASF) under one
- * or more contributor license agreements.  See the NOTICE file
- * distributed with this work for additional information
- * regarding copyright ownership.  The ASF licenses this file
- * to you under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance
- * with the License.  You may obtain a copy of the License at
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
+ *      http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,22 +16,21 @@
  */
 package org.apache.flume.channel.jdbc;
 
-import org.apache.flume.ChannelException;
+import org.apache.flume.exception.ChannelException;
 
 public class JdbcChannelException extends ChannelException {
 
-  private static final long serialVersionUID = -5566109526732929679L;
+    private static final long serialVersionUID = -5566109526732929679L;
 
-  public JdbcChannelException(String message) {
-    super(message);
-  }
+    public JdbcChannelException(String message) {
+        super(message);
+    }
 
-  public JdbcChannelException(String message, Exception cause) {
-    super(message, cause);
-  }
+    public JdbcChannelException(String message, Exception cause) {
+        super(message, cause);
+    }
 
-  public JdbcChannelException(Exception cause) {
-    super(cause);
-  }
-
+    public JdbcChannelException(Exception cause) {
+        super(cause);
+    }
 }
