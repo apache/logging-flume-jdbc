@@ -29,7 +29,7 @@ public class TestJdbcChannelServiceProvider {
     public void registersJdbcChannelProvider() {
         Map<String, Class<?>> providers = new HashMap<>();
         for (ChannelProvider provider : ServiceLoader.load(ChannelProvider.class)) {
-            providers.put(provider.getName(), provider.getComponentClass());
+            providers.put(provider.getName(), provider.create().getClass());
         }
         assertEquals(JdbcChannel.class, providers.get("jdbc"));
     }
