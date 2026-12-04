@@ -16,6 +16,9 @@
  */
 package org.apache.flume.channel.jdbc;
 
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceProvider;
+import org.apache.flume.Channel;
 import org.apache.flume.Context;
 import org.apache.flume.Transaction;
 import org.apache.flume.annotations.Disposable;
@@ -24,6 +27,8 @@ import org.apache.flume.annotations.InterfaceStability;
 import org.apache.flume.channel.AbstractChannel;
 import org.apache.flume.event.Event;
 import org.apache.flume.exception.ChannelException;
+import org.apache.flume.spi.AbstractComponentProvider;
+import org.apache.flume.spi.ChannelProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -87,5 +92,16 @@ public class JdbcChannel extends AbstractChannel {
         provider = JdbcChannelProviderFactory.getProvider(context, getName());
 
         LOG.info("JDBC Channel initialized: " + getName());
+    }
+
+    /**
+     * Provides the {@code jdbc} channel type.
+     */
+    @ServiceProvider(value = ChannelProvider.class, resolution = Resolution.OPTIONAL)
+    public static final class Provider extends AbstractComponentProvider<Channel> implements ChannelProvider {
+
+        public Provider() {
+            super("jdbc", JdbcChannel.class);
+        }
     }
 }
