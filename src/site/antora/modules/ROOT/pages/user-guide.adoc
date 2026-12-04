@@ -1,0 +1,83 @@
+////
+    Licensed to the Apache Software Foundation (ASF) under one or more
+    contributor license agreements.  See the NOTICE file distributed with
+    this work for additional information regarding copyright ownership.
+    The ASF licenses this file to You under the Apache License, Version 2.0
+    (the "License"); you may not use this file except in compliance with
+    the License.  You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+////
+
+= Flume JDBC User Guide
+
+[#jdbc-channel]
+== JDBC Channel
+
+The events are stored in a persistent storage that's backed by a database.
+The JDBC channel currently supports embedded Derby. This is a durable channel
+that's ideal for flows where recoverability is important.
+Required properties are in *bold*.
+
+[cols=",,",options="header",]
+|===
+|Property Name |Default |Description
+|*type* |-- |The component type name, needs to be `jdbc`
+|db.type |DERBY |Database vendor, needs to be DERBY.
+|driver.class |org.apache.derby.jdbc.EmbeddedDriver |Class for vendor's JDBC driver
+|driver.url |(constructed from other properties) |JDBC connection URL
+|db.username |"sa" |User id for db connection
+|db.password |-- |password for db connection
+|connection.properties.file |-- |JDBC Connection property file path
+|create.schema |true |If true, then creates db schema if not there
+|create.index |true |Create indexes to speed up lookups
+|create.foreignkey |true |
+|transaction.isolation |"READ++_++COMMITTED" |Isolation level for db session READ++_++UNCOMMITTED,
+READ++_++COMMITTED, SERIALIZABLE, REPEATABLE++_++READ
+|maximum.connections |10 |Max connections allowed to db
+|maximum.capacity |0 (unlimited) |Max number of events in the channel
+|sysprop.++*++ | |DB Vendor specific properties
+|sysprop.user.home | |Home path to store embedded Derby database
+|===
+
+Example for agent named a1:
+
+[tabs]
+====
+Properties::
++
+[source,properties]
+----
+a1.channels = c1
+a1.channels.c1.type = jdbc
+----
+
+YAML::
++
+[source,yaml]
+----
+a1:
+  channels:
+    c1:
+      type: jdbc
+----
+
+JSON::
++
+[source,json]
+----
+"a1": {
+  "channels": {
+    "c1": {
+      "type": "jdbc"
+    }
+  }
+}
+----
+====

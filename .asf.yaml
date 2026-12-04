@@ -27,7 +27,7 @@ notifications:
   pullrequests_bot_dependabot: robots@logging.apache.org
   discussions: dev@logging.apache.org
 github:
-  description: "Apache Flume JDBC provides the JDBC Channel for Apache Flume"
+  description: "Apache Flume JDBC provides the JDBC channel for Apache Flume."
   homepage: https://flume.apache.org/
   labels:
     - apache
@@ -105,7 +105,7 @@ project:
     name: Apache Flume JDBC
     description: |
       Apache Flume JDBC provides a channel that stores events in a relational database through JDBC, so that they
-      survive restarts of the Flume agent. Embedded Apache Derby and MySQL databases are supported.
+      survive restarts of the Flume agent. Embedded Apache Derby databases are supported.
 
       Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and
       moving large amounts of log data from many different sources to a centralized data store.

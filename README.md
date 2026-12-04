@@ -37,7 +37,7 @@ management. It uses a simple extensible data model that allows for online
 analytic application.
 
 Apache Flume JDBC provides `flume-jdbc-channel`, a channel that stores events
-in a database through JDBC. Apache Derby (embedded) and MySQL are supported.
+in a database through JDBC. Embedded Apache Derby databases are supported.
 
 Apache Flume JDBC is open-sourced under the Apache Software Foundation License v2.0.
 
@@ -45,7 +45,7 @@ Apache Flume JDBC is open-sourced under the Apache Software Foundation License v
 
 The Flume 2.x guide and FAQ are available here:
 
-* https://flume.apache.org/
+* https://flume.apache.org/2.x/jdbc/
 
 ## Compiling Flume JDBC
 
