@@ -101,7 +101,7 @@ public class JdbcChannel extends AbstractChannel {
     public static final class Provider extends AbstractComponentProvider<Channel> implements ChannelProvider {
 
         public Provider() {
-            super("jdbc", JdbcChannel.class);
+            super("jdbc", JdbcChannel::new);
         }
     }
 }
