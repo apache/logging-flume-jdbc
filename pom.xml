@@ -58,7 +58,7 @@
     <!-- Dependency versions -->
     <commons-dbcp.version>1.4</commons-dbcp.version>
     <!-- Derby 10.17 requires Java 19 or later: 10.16 is the last release line that supports Java 17 -->
-    <derby.version>10.16.1.1</derby.version>
+    <derby.version>10.17.1.0</derby.version>
 
     <!-- The version shown on the download page of the website -->
     <site-flume-jdbc.version>2.0.0</site-flume-jdbc.version>
